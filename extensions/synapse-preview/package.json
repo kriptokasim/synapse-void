@@ -1,0 +1,74 @@
+{
+    "name": "synapse-preview",
+    "displayName": "Synapse Preview",
+    "description": "Live UI Preview & Inspector for Synapse",
+    "version": "0.0.1",
+    "publisher": "synapse",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onCommand:synapsePreview.open",
+        "onCommand:synapsePreview.toggleInspector"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "synapsePreview.open",
+                "title": "Synapse: Open UI Preview",
+                "category": "Synapse"
+            },
+            {
+                "command": "synapsePreview.toggleInspector",
+                "title": "Synapse: Toggle Inspector",
+                "category": "Synapse"
+            }
+        ],
+        "configuration": {
+            "title": "Synapse Preview",
+            "properties": {
+                "synapsePreview.devUrl": {
+                    "type": "string",
+                    "default": "http://localhost:8000",
+                    "description": "URL of the development server to preview."
+                }
+            }
+        },
+        "menus": {
+            "view/title": [
+                {
+                    "command": "synapsePreview.open",
+                    "group": "navigation"
+                }
+            ],
+            "editor/title": [
+                {
+                    "command": "synapsePreview.open",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "synapsePreview.open",
+                "key": "ctrl+shift+p",
+                "mac": "cmd+shift+p",
+                "when": "editorTextFocus"
+            }
+        ]
+    },
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/uuid": "^11.0.0",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.0.0"
+    }
+}
